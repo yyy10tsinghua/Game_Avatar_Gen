@@ -1,0 +1,47 @@
+# 城堡崩塌场景特效配置
+character:
+  name: "castle_collapse"
+  description: "medieval stone castle with tall towers and battlements, ancient weathered stone walls"
+  art_style: "hand_painted"
+
+# 特效类素材使用黑色背景（可用加法混合）
+background_color: [0, 0, 0]
+bg_removal_method: "chroma_key"
+
+resolution:
+  generation: 1024
+  sprite: [256, 256]  # 场景特效通常需要更大尺寸
+
+seed: 123
+bottom_margin: 0
+sheet_padding: 0
+
+backend_config:
+  comfyui:
+    url: "http://localhost:8188"
+    checkpoint: "sd_xl_base_1.0.safetensors"
+    steps: 40
+    cfg_scale: 7.5
+    sampler: "dpmpp_2m"
+    scheduler: "karras"
+
+  replicate:
+    model: "stability-ai/sdxl:latest"
+
+design:
+  candidates: 3
+
+animations:
+  collapse:
+    frames: 8
+    fps: 12
+    loop: false
+    sheet_cols: 8
+    description_override: "castle collapsing and crumbling, debris falling, dust rising"
+
+  explosion:
+    frames: 6
+    fps: 15
+    loop: false
+    sheet_cols: 6
+    description_override: "castle tower exploding, fire and debris, massive explosion"

@@ -1,0 +1,94 @@
+# 武士角色 Sprite 生成配置
+character:
+  name: "samurai"
+  description: "Japanese samurai warrior wearing traditional red and black layered armor (yoroi), with a katana sword at the hip, determined expression, medium build, wearing a kabuto helmet"
+  art_style: "pixel_32"  # pixel_32, pixel_16, anime, hand_painted, vector, chibi
+
+# 背景控制
+background_color: [0, 255, 0]  # 生成时的背景色 (纯绿)
+bg_removal_method: "combined"   # rembg, chroma_key, combined
+
+# 分辨率设置
+resolution:
+  generation: 1024    # AI生成分辨率
+  sprite: [128, 128]  # 最终sprite帧尺寸
+
+# 生成参数
+seed: 42
+bottom_margin: 4  # sprite底部边距(像素)
+sheet_padding: 0  # sprite sheet帧间距
+
+# 后端配置
+backend_config:
+  # ComfyUI 配置
+  comfyui:
+    url: "http://localhost:8188"
+    checkpoint: "sd_xl_base_1.0.safetensors"
+    ip_adapter_model: "ip-adapter-plus_sdxl_vit-h.safetensors"
+    controlnet_model: "control-lora-openposeXL2-rank256.safetensors"
+    ip_adapter_weight: 0.7
+    controlnet_weight: 0.8
+    steps: 35
+    cfg_scale: 7.0
+    sampler: "dpmpp_2m"
+    scheduler: "karras"
+
+  # Replicate 配置
+  replicate:
+    model: "stability-ai/sdxl:latest"
+    # api_token 从环境变量 REPLICATE_API_TOKEN 读取
+
+# 设计阶段参数
+design:
+  candidates: 3  # 生成候选参考图数量
+
+# 动画定义
+animations:
+  idle:
+    frames: 4
+    fps: 8
+    loop: true
+    sheet_cols: 4
+    description_override: null
+
+  walk:
+    frames: 6
+    fps: 10
+    loop: true
+    sheet_cols: 6
+    description_override: null
+
+  run:
+    frames: 6
+    fps: 12
+    loop: true
+    sheet_cols: 6
+    description_override: null
+
+  attack:
+    frames: 4
+    fps: 12
+    loop: false
+    sheet_cols: 4
+    description_override: "katana sword slash attack"
+
+  jump:
+    frames: 5
+    fps: 10
+    loop: false
+    sheet_cols: 5
+    description_override: null
+
+  hurt:
+    frames: 3
+    fps: 8
+    loop: false
+    sheet_cols: 3
+    description_override: null
+
+  die:
+    frames: 4
+    fps: 6
+    loop: false
+    sheet_cols: 4
+    description_override: null
